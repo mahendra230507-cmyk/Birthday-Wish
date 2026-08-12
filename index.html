@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something For You ❤️</title>
+<style>
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{font-family:Georgia,"Times New Roman",serif;background:#0d0812;color:#fff}
+.scene{position:relative;width:100%;height:100%;display:grid;place-items:center;overflow:hidden}
+.glow{position:absolute;width:55vmin;height:55vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,92,151,.25),transparent 65%);filter:blur(8px);animation:pulse 4s ease-in-out infinite}
+.glow.g2{width:40vmin;height:40vmin;background:radial-gradient(circle,rgba(178,92,255,.18),transparent 65%);animation-delay:-2s}
+@keyframes pulse{50%{transform:scale(1.15);opacity:.65}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#ffb7d0 1px,transparent 1px);background-size:80px 80px,130px 130px;background-position:20px 30px,50px 90px;opacity:.25}
+.card{position:relative;width:min(90vw,650px);min-height:430px;padding:48px 28px;border:1px solid rgba(255,255,255,.15);border-radius:28px;background:rgba(255,255,255,.07);backdrop-filter:blur(16px);box-shadow:0 25px 80px rgba(0,0,0,.45);text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s,transform .8s}
+
+.photo-row{display:flex;justify-content:center;margin-bottom:24px}
+.photo-placeholder{
+  width:135px;height:135px;border-radius:50%;
+  border:3px solid rgba(255,182,206,.8);
+  background:rgba(255,255,255,.08);
+  display:grid;place-items:center;overflow:hidden;
+  box-shadow:0 0 25px rgba(255,92,151,.18);
+  color:#cbbcc5;font-family:Arial,sans-serif;font-size:10px;letter-spacing:1.5px;
+}
+.photo-placeholder span{opacity:.75}
+@media(max-width:480px){
+  .photo-row{gap:18px;margin-bottom:18px}
+  .photo-placeholder{width:105px;height:105px}
+}
+.eyebrow{font-size:14px;letter-spacing:4px;text-transform:uppercase;color:#ffb6ce;margin-bottom:18px}
+h1{font-size:clamp(34px,8vw,72px);line-height:1.05;margin:0 0 14px;font-weight:500}
+.sub{font-size:18px;color:#e9dce4;margin:0 0 32px}
+.cta{border:0;border-radius:999px;padding:15px 27px;font:inherit;font-size:16px;color:white;background:linear-gradient(135deg,#ff4f8b,#a85cff);cursor:pointer;box-shadow:0 10px 35px rgba(255,79,139,.28);transition:.25s}
+.cta:hover{transform:translateY(-3px) scale(1.03)}
+.hint{margin-top:15px;color:#a99ca6;font-size:12px}
+.message{display:none;position:relative;width:min(92vw,720px);text-align:center;animation:rise 1.1s ease both}
+.message.show{display:block}
+.message .tiny{letter-spacing:4px;text-transform:uppercase;color:#ffb6ce;font-size:13px}
+.message h2{font-size:clamp(45px,10vw,90px);margin:12px 0;background:linear-gradient(90deg,#fff,#ffb0c9,#d7a3ff,#fff);background-size:250% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shine 4s linear infinite}
+.message p{font-size:18px;line-height:1.7;color:#e7dce4;max-width:600px;margin:0 auto}
+.heart{font-size:54px;margin-top:24px;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.18)}} @keyframes shine{to{background-position:250% center}}
+@keyframes rise{from{opacity:0;transform:translateY(35px) scale(.96)}to{opacity:1;transform:none}}
+.confetti{position:absolute;width:8px;height:14px;top:-30px;animation:fall linear forwards;opacity:.9}
+@keyframes fall{to{transform:translate3d(var(--x),110vh,0) rotate(720deg);opacity:0}}
+.fade{opacity:0;transform:scale(.96);pointer-events:none}
+
+.birthday-title{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;margin:12px 0 14px}
+.birthday-title h2{margin:0}
+.heading-bear{width:72px;height:72px;flex:0 0 72px;display:block;filter:drop-shadow(0 6px 12px rgba(0,0,0,.28))}
+@media(max-width:480px){
+  .birthday-title{gap:8px}
+  .heading-bear{width:58px;height:58px;flex-basis:58px}
+}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="stars"></div><div class="glow"></div><div class="glow g2"></div>
+  <div class="card" id="intro">
+    
+<div class="photo-row" aria-label="Birthday photo">
+  <div class="photo-placeholder"><span>YOUR PHOTO</span></div>
+</div>
+<div class="eyebrow">a little something, for you</div>
+    <h1>Ready?</h1>
+    <p class="sub">There is a tiny surprise waiting behind this button.</p>
+    <button class="cta" id="open">Open it 🐻</button>
+    <div class="hint">tap once & watch the magic</div>
+  </div>
+  <div class="message" id="message">
+    <div class="tiny">For Bunty 🐻</div>
+    <div class="birthday-title"><h2>Happy Birthday</h2>
+<svg class="heading-bear" viewBox="0 0 120 120" role="img" aria-label="Teddy bear">
+  <circle cx="29" cy="29" r="20" fill="#9b5b25" stroke="#d39a61" stroke-width="5"/>
+  <circle cx="91" cy="29" r="20" fill="#9b5b25" stroke="#d39a61" stroke-width="5"/>
+  <circle cx="60" cy="62" r="43" fill="#9b5b25"/>
+  <circle cx="43" cy="57" r="5" fill="#24180f"/>
+  <circle cx="77" cy="57" r="5" fill="#24180f"/>
+  <ellipse cx="60" cy="76" rx="19" ry="14" fill="#f2d5a7"/>
+  <ellipse cx="60" cy="72" rx="7" ry="5" fill="#24180f"/>
+  <path d="M60 76 C54 84 47 82 44 78 M60 76 C66 84 73 82 76 78" fill="none" stroke="#24180f" stroke-width="3" stroke-linecap="round"/>
+</svg>
+</div>
+    <p>
+      I hope this year brings you countless reasons to smile,
+      beautiful little moments, and everything you've been wishing for.
+      This tiny website is just a little reminder that you deserve a wonderful day.
+    </p>
+    <div class="heart">🐻</div>
+  </div>
+</div>
+<script>
+const intro=document.getElementById('intro'), msg=document.getElementById('message');
+document.getElementById('open').addEventListener('click',()=>{
+  intro.classList.add('fade');
+  setTimeout(()=>{intro.style.display='none';msg.classList.add('show');confetti()},700);
+});
+function confetti(){
+  for(let i=0;i<90;i++){
+    const x=document.createElement('i'); x.className='confetti';
+    x.style.left=Math.random()*100+'vw';
+    x.style.setProperty('--x',(Math.random()*220-110)+'px');
+    x.style.animationDuration=(2.5+Math.random()*3)+'s';
+    x.style.animationDelay=(Math.random()*1.2)+'s';
+    x.style.transform='rotate('+Math.random()*360+'deg)';
+    document.querySelector('.scene').appendChild(x);
+    setTimeout(()=>x.remove(),6500);
+  }
+}
+</script>
+</body>
+</html>
